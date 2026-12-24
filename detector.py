@@ -6,17 +6,25 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
-MODELS = Path(__file__).parent / "models"
+BASE = Path(__file__).parent
 MAX_SIDE = 1280  # large photos are downscaled for speed and better detection
+
+
+def model_path(name):
+    """Find a model file in models/ or next to this script."""
+    for path in (BASE / "models" / name, BASE / name):
+        if path.exists():
+            return str(path)
+    raise FileNotFoundError(f"Model file missing: {name}. Upload it to the repository.")
 
 
 class FaceAnalyzer:
     def __init__(self):
         self.detector = cv2.FaceDetectorYN.create(
-            str(MODELS / "face_detection_yunet.onnx"), "", (320, 320), 0.7, 0.3, 5000
+            model_path("face_detection_yunet.onnx"), "", (320, 320), 0.7, 0.3, 5000
         )
         self.session = ort.InferenceSession(
-            str(MODELS / "genderage.onnx"), providers=["CPUExecutionProvider"]
+            model_path("genderage.onnx"), providers=["CPUExecutionProvider"]
         )
         self.input_name = self.session.get_inputs()[0].name
         self.lock = threading.Lock()  # the model is shared between users/threads
