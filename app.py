@@ -44,7 +44,8 @@ def show_results(file, min_score):
         {
             "Face": i,
             "Gender": r["gender"],
-            "Estimated age": r["age"],
+            "Age group": r["age"],
+            "Age confidence": f'{r["age_confidence"]:.0%}',
             "Gender confidence": f'{r["gender_confidence"]:.0%}',
         }
         for i, r in enumerate(results, 1)
