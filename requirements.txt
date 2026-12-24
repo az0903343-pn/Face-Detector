@@ -1,0 +1,7 @@
+streamlit>=1.50,<2
+streamlit-webrtc>=0.60
+opencv-python-headless>=4.10,<5
+onnxruntime>=1.20
+numpy>=1.26
+Pillow>=10
+av>=12
